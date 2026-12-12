@@ -1,690 +1,650 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="vRUIeRIlPV3oZEumKOLaEcsoc4va8HGbBtE-uZFuNbA" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Shravan Devraj | Portfolio</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Shravan Devraj - Computer Science student, developer, and mentor."
+    />
 
-    <link rel="icon" type="image/png" href="Assets/Website Icon (3).png">
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Shravan Devraj | Developer</title>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap"
-        rel="stylesheet"
-    >
+      rel="shortcut icon"
+      href="Assets/SD-web-icon.png"
+      type="image/png"
+    />
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    >
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
+  <body>
+    <!-- Background -->
+    <canvas id="background"></canvas>
 
-    <!-- Navbar -->
+    <!-- Click ripple container -->
+    <div id="ripple-container"></div>
+
+    <!-- NAVIGATION -->
     <nav class="navbar">
+      <a href="#home" class="nav-logo">Shravan Devraj</a>
 
-        <h2 class="logo">
-            <a href="#home">Shravan Devraj</a>
-        </h2>
+      <div class="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+      </div>
 
-        <ul class="nav-links">
-
-            <li>
-                <div class="theme-switch" id="theme-toggle">
-                    <div class="switch-knob">
-                        <span id="toggle-icon">🌙</span>
-                    </div>
-                </div>
-            </li>
-
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-
-        </ul>
-
+      <a href="#contact" class="nav-contact">Get in touch</a>
     </nav>
 
-    <!-- Home -->
-    <section id="home" class="section hero">
+    <main>
+      <!-- HOME -->
+      <section id="home" class="hero section">
+        <div class="hero-container">
+          <div class="hero-image-wrapper">
+            <div class="hero-image-ring"></div>
 
-        <div class="hero-content">
+            <img
+              src="Assets/home-page-pic-uncropped.png"
+              alt="Profile picture"
+              class="hero-image"
+            />
+          </div>
 
-            <div class="hero-left">
+          <div class="hero-content">
+            <p class="hero-intro">Hello, I'm</p>
 
-                <div class="hero-img">
-                    <img src="Assets/bitmoji_01.PNG" alt="Profile Picture">
-                </div>
+            <h1>Shravan Devraj</h1>
 
-                <div class="social-links-wrapper">
+            <p class="hero-role">
+              Gamer <span>|</span> Developer <span>|</span> Mentor
+            </p>
 
-    <!-- GitHub Hint -->
+            <p class="hero-description">
+              A Computer Science student building thoughtful software,
+              exploring technology, and helping others learn along the way.
+            </p>
 
-        <div class="social-hint social-hint-left">
+            <div class="hero-socials">
+              <a
+                href="https://github.com/SpectralProgrammer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
 
-            <!-- <div class="hint-arrow">⤿</div> -->
-            <div class="hint-arrow">⤴︎</div>
+              <span>•</span>
 
-            <p>check out my github</p>
-
-        </div>
-
-        <!-- Social Icons -->
-
-        <div class="social-links">
-
-            <a href="https://github.com/SpectralProgrammer" target="_blank">
-                <i class="fa-brands fa-github"></i>
-            </a>
-
-            <a href="https://www.linkedin.com/in/shravandevraj" target="_blank">
-                <i class="fa-brands fa-linkedin"></i>
-            </a>
-
-        </div>
-
-        <!-- LinkedIn Hint -->
-
-        <div class="social-hint social-hint-right">
-
-            <!-- <div class="hint-arrow">⤾</div> -->
-            <div class="hint-arrow">⤴︎</div>
-
-            <p>check out my linkedin</p>
-
-        </div>
-
-    </div>
+              <a
+                href="https://www.linkedin.com/in/shravandevraj/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
             </div>
-
-            <div class="hero-text">
-
-                <h1>
-                    <span id="intro-text">i am</span>
-                    <br>
-                    <span id="typing-name"></span>
-                </h1>
-
-                <p class="hero-subtext">
-                    <span id="role-sequence"></span>
-                </p>
-
-            </div>
-
+          </div>
         </div>
 
         <a href="#about" class="scroll-indicator">
-
-            <p>Scroll Down</p>
-
-            <div class="arrow"></div>
-
+          <span>Scroll to explore</span>
+          <span class="scroll-arrow">↓</span>
         </a>
+      </section>
 
-    </section>
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <div class="section-container">
+          <div class="section-heading">
+            <h2>About</h2>
+          </div>
 
-    <!-- About -->
-    <section id="about" class="section">
+          <div class="about-grid">
+            <!-- Gallery -->
+            <div class="gallery">
+              <div class="gallery-image-wrapper">
+                <img
+                  id="gallery-image"
+                  src="Assets/AboutMe_1.png"
+                  alt="Personal photo"
+                />
 
-        <h1 class="section-title">About Me</h1>
+                <div class="gallery-overlay"></div>
+              </div>
 
-        <p class="about-meta">
-            <span>📍 United States</span>
-            <span>•</span>
-            <span>CS Student</span>
-            <span>•</span>
-            <span>Developer</span>
-        </p>
+              <div class="gallery-controls">
+                <button
+                  id="gallery-prev"
+                  class="gallery-button"
+                  aria-label="Previous image"
+                >
+                  ←
+                </button>
 
-        <div class="about-container">
+                <div class="gallery-info">
+                  <span id="gallery-count">01 / 06</span>
 
-            <!-- <img src="Assets/aboutMe_01.png" alt="About Me Picture"> -->
-            <div class="about-gallery">
-
-                <!-- <p class="gallery-title">
-                    Life Outside Code
-                </p> -->
-
-                <div class="gallery-wrapper">
-
-                    <button class="gallery-btn prev">
-                        &#10094;
-                    </button>
-
-                    <img
-                        id="gallery-image"
-                        src="Assets/AboutMe_1.png"
-                        alt="Gallery Image"
-                    >
-
-                    <button class="gallery-btn next">
-                        &#10095;
-                    </button>
-
+                  <p id="gallery-caption">
+                    Capturing quiet moments and interesting perspectives.
+                  </p>
                 </div>
 
-                <p id="gallery-caption">
-                    Capturing quiet moments and interesting perspectives.
+                <button
+                  id="gallery-next"
+                  class="gallery-button"
+                  aria-label="Next image"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+
+            <!-- About text -->
+            <div class="about-content">
+              <p class="about-lead">
+                I am a Computer Science student passionate about building
+                innovative and impactful technology through creativity,
+                problem solving, and continuous learning.
+              </p>
+
+              <p>
+                Whether it's developing projects during hackathons, leading
+                technical workshops, or teaching students how to code, I enjoy
+                creating meaningful solutions while helping others grow along
+                the way.
+              </p>
+
+              <p>
+                My experience spans software development, technical leadership,
+                and education, with a strong focus on collaboration,
+                adaptability, and real world problem solving.
+              </p>
+
+              <p>
+                Beyond coding, my background in martial arts and cubing has
+                strengthened my discipline, leadership, and perseverance,
+                qualities I bring into every project and challenge I take on.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
+        <div class="section-container">
+          <div class="section-heading">
+            <h2>Projects</h2>
+          </div>
+
+          <div class="projects-list">
+
+            <!-- PROJECT 01 -->
+            <article class="project">
+              <div class="project-number">01</div>
+
+              <div class="project-main">
+                <div class="project-header">
+                  <h3>LensCook</h3>
+                  <span class="project-award">🥇 1st Place</span>
+                </div>
+
+                <p class="project-description">
+                  A computer vision recipe recommendation platform that
+                  analyzes ingredients and recommends healthy recipes based on
+                  what is available.
                 </p>
 
-            </div>
+                <ul class="project-details">
+                  <li>
+                    Built during a 36-hour hackathon with a team of four.
+                  </li>
+                  <li>
+                    Used computer vision to identify ingredients from images.
+                  </li>
+                  <li>
+                    Integrated Google Vision and Spoonacular APIs for
+                    ingredient analysis and recipe discovery.
+                  </li>
+                </ul>
+
+                <div class="project-tech">
+                  <span>Python</span>
+                  <span>Streamlit</span>
+                  <span>Firebase</span>
+                  <span>REST API</span>
+                </div>
+              </div>
+
+              <a
+                href="https://github.com/SpectralProgrammer/LensCook"
+                class="project-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View LensCook on GitHub"
+              >
+                <span class="github-text">View on GitHub</span>
+                <span class="github-arrow">↗</span>
+              </a>
+            </article>
+
+            <!-- PROJECT 02 -->
+            <article class="project">
+              <div class="project-number">02</div>
+
+              <div class="project-main">
+                <div class="project-header">
+                  <h3>Sign Language For All</h3>
+                  <span class="project-award">🥈 2nd Place</span>
+                </div>
+
+                <p class="project-description">
+                  An interactive platform designed to make American Sign
+                  Language learning more accessible through image recognition.
+                </p>
+
+                <ul class="project-details">
+                  <li>
+                    Developed during a 48-hour international hackathon.
+                  </li>
+                  <li>
+                    Built gesture recognition for ASL letters and common
+                    phrases.
+                  </li>
+                  <li>
+                    Added interactive learning activities and immediate
+                    feedback.
+                  </li>
+                </ul>
+
+                <div class="project-tech">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                  <span>Machine Learning</span>
+                </div>
+              </div>
+
+              <a
+                href="https://github.com/SpectralProgrammer/SignLanguageForAll-SLFA"
+                class="project-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Sign Language For All on GitHub"
+              >
+                <span class="github-text">View on GitHub</span>
+                <span class="github-arrow">↗</span>
+              </a>
+            </article>
+
+            <!-- PROJECT 03 -->
+            <article class="project">
+              <div class="project-number">03</div>
+
+              <div class="project-main">
+                <div class="project-header">
+                  <h3>DiligentFlowAI</h3>
+                </div>
+
+                <p class="project-description">
+                  A modular AI workflow automation platform designed to
+                  simplify scheduling, organization, and email management.
+                </p>
+
+                <ul class="project-details">
+                  <li>
+                    Built a modular multi-agent architecture for task-specific
+                    automation.
+                  </li>
+                  <li>
+                    Developed a FastAPI backend for orchestration and service
+                    communication.
+                  </li>
+                  <li>
+                    Integrated secure delegated authentication and
+                    Gemini-powered workflows.
+                  </li>
+                </ul>
+
+                <div class="project-tech">
+                  <span>Python</span>
+                  <span>FastAPI</span>
+                  <span>Next.js</span>
+                  <span>TypeScript</span>
+                  <span>Gemini API</span>
+                </div>
+              </div>
+
+              <a
+                href="https://github.com/SpectralProgrammer/DiligentFlowAI"
+                class="project-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View DiligentFlowAI on GitHub"
+              >
+                <span class="github-text">View on GitHub</span>
+                <span class="github-arrow">↗</span>
+              </a>
+            </article>
+
+            <!-- PROJECT 04 -->
+            <article class="project">
+              <div class="project-number">04</div>
+
+              <div class="project-main">
+                <div class="project-header">
+                  <h3>WD40 Rust-Off Racing</h3>
+                </div>
+
+                <p class="project-description">
+                  A retro-inspired top-down racing game built with custom
+                  physics, dynamic tracks, animations, and game state
+                  management.
+                </p>
+
+                <ul class="project-details">
+                  <li>
+                    Implemented custom 2D racing physics and collision behavior.
+                  </li>
+                  <li>
+                    Designed modular game states for menus, gameplay, and
+                    results.
+                  </li>
+                  <li>
+                    Added lap timing, dynamic tracks, sprite animations, and
+                    audio.
+                  </li>
+                </ul>
+
+                <div class="project-tech">
+                  <span>Rust</span>
+                  <span>Raylib</span>
+                  <span>Game Development</span>
+                  <span>2D Physics</span>
+                </div>
+              </div>
+
+              <a
+                href="https://github.com/SpectralProgrammer/WD40_Rust_Off-Rust-Racing-Game-"
+                class="project-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View WD40 Rust-Off Racing on GitHub"
+              >
+                <span class="github-text">View on GitHub</span>
+                <span class="github-arrow">↗</span>
+              </a>
+            </article>
+
+            <!-- PROJECT 05 -->
+            <article class="project">
+              <div class="project-number">05</div>
+
+              <div class="project-main">
+                <div class="project-header">
+                  <h3>CrimeSnap</h3>
+                </div>
+
+                <p class="project-description">
+                  A real-time facial recognition application that identifies
+                  faces through a webcam and records recognition events.
+                </p>
+
+                <ul class="project-details">
+                  <li>Built real-time webcam processing with OpenCV.</li>
+                  <li>Created reference datasets for facial recognition.</li>
+                  <li>
+                    Integrated Firebase for real-time event logging and data
+                    storage.
+                  </li>
+                </ul>
+
+                <div class="project-tech">
+                  <span>Python</span>
+                  <span>OpenCV</span>
+                  <span>Firebase</span>
+                  <span>Computer Vision</span>
+                </div>
+              </div>
+
+              <a
+                href="https://github.com/SpectralProgrammer/CrimeSnap"
+                class="project-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View CrimeSnap on GitHub"
+              >
+                <span class="github-text">View on GitHub</span>
+                <span class="github-arrow">↗</span>
+              </a>
+            </article>
+
+            <!-- PROJECT 06 -->
+            <article class="project">
+              <div class="project-number">06</div>
+
+              <div class="project-main">
+                <div class="project-header">
+                  <h3>Portfolio Website</h3>
+                </div>
+
+                <p class="project-description">
+                  A responsive personal portfolio designed to showcase
+                  projects, experience, interests, and technical work.
+                </p>
+
+                <ul class="project-details">
+                  <li>
+                    Designed a responsive and minimalist user interface.
+                  </li>
+                  <li>
+                    Added smooth scrolling, animations, and interactive
+                    elements.
+                  </li>
+                  <li>
+                    Built a custom visual system focused on simplicity and
+                    usability.
+                  </li>
+                </ul>
+
+                <div class="project-tech">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                  <span>UI/UX</span>
+                </div>
+              </div>
+
+              <a
+                href="https://github.com/SpectralProgrammer/personal-portfolio-website"
+                class="project-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Portfolio Website on GitHub"
+              >
+                <span class="github-text">View on GitHub</span>
+                <span class="github-arrow">↗</span>
+              </a>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section">
+        <div class="section-container">
+          <div class="section-heading">
+            <h2>Experience</h2>
+          </div>
+
+          <div class="experience-list">
+
+            <article class="experience">
+              <div class="experience-date">Sep 2024 - Present</div>
+
+              <div class="experience-content">
+                <h3>Technical Lead</h3>
+                <h4>Google Developer Student Clubs</h4>
+
+                <ul>
+                  <li>
+                    Designed and led 2-3 technical workshops per semester for about 15-30 participants on software development topics.
+                  </li>
+                  <li>
+                    Developed workshop materials and hands-on programming exercises that reinforced technical concepts and best practices.
+                  </li>
+                  <li>
+                    Collaborated with GDG leadership to organize technical events and mentor newer members.
+                  </li>
+                  <li>
+                    Guided students through debugging, solution optimization, and software development best practices.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="experience">
+              <div class="experience-date">Jun 2026 - Jul 2026</div>
+
+              <div class="experience-content">
+                <h3>Fellow</h3>
+                <h4>Possible</h4>
+
+                <ul>
+                  <li>
+                   Selected as 1 of 60 students across 10 colleges for Cohort 20 of Possible's GLCA Career Accelerator, a technology career development program connecting students with industry professionals.
+                  </li>
+                  <li>
+                    Spent 30+ hours participating in professional led sessions and small group conversations across software engineering, product, data, operations, and other areas of tech, gaining a clearer understanding of how different functions collaborate within technology companies.
+                  </li>
+                  <li>
+                    Developed a broader perspective on software engineering careers, professional networking, personal branding, and the skills needed to navigate the tech industry, while connecting with fellow students and industry professionals.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="experience">
+              <div class="experience-date">Jun 2025 - Aug 2025</div>
+
+              <div class="experience-content">
+                <h3>Online Coding Instructor</h3>
+                <h4>iD Tech Camps</h4>
+
+                <ul>
+                  <li>
+                    Delivered live Python and Java instruction to students ages 10-17 through one-on-one tutoring and about 5-10 student group classes while working up to 30 hours/week.
+                  </li>
+                  <li>
+                   Designed project-based programming lessons that strengthened software development fundamentals and problem-solving skills.
+                  </li>
+                  <li>
+                    Mentored students through debugging, code improvement, and independent software development.
+                  </li>
+                  <li>
+                    Provided individualized technical feedback and progress updates to support continued learning.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="experience">
+              <div class="experience-date">Nov 2022 - Aug 2024</div>
+
+              <div class="experience-content">
+                <h3>Coding Tutor</h3>
+                <h4>Cosmo Coding</h4>
+
+                <ul>
+                  <li>
+                    Volunteered as a Python tutor for nearly 2 years, teaching programming concepts to about 10-15 students per class, ranging from elementary to high school.
+                  </li>
+                  <li>
+                    Developed Python programming exercises and technical learning materials to reinforce coding fundamentals.
+                  </li>
+                  <li>
+                    Mentored students in debugging, algorithmic thinking, and structured problem solving.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="experience">
+              <div class="experience-date">Dec 2021 - Aug 2024</div>
+
+              <div class="experience-content">
+                <h3>Martial Arts Instructor &amp; Judge</h3>
+                <h4>Respect Martial Arts</h4>
+
+                <ul>
+                  <li>
+                    Over the course of nearly 3 years, led 1-2 classes per week of about 10-15 students, ranging from youths to adults, mentoring individuals through skill development and performance improvement.
+                  </li>
+                  <li>
+                    Progressed from Assistant Instructor to Instructor after earning a First-Degree Black Belt, assuming increasing leadership responsibilities.
+                  </li>
+                  <li>
+                    Evaluated students during belt promotion tests, providing objective assessments and constructive feedback.
+                  </li>
+                  <li>
+                    Earned a Second-Degree Black Belt through nearly 10 years of disciplined training and continuous
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section contact-section">
+        <div class="section-container">
+          <div class="contact-content">
+            <h2>Get in touch.</h2>
 
             <p>
-                I am a Computer Science student passionate about building technology that solves real world problems through creativity, problem solving, and continuous learning. Whether I am developing software, leading technical workshops, competing in hackathons, or exploring emerging technologies, I enjoy creating meaningful solutions while continuously expanding my skills.
-                <br>
-                <br>
-                Beyond coding, I enjoy taking on new challenges and pursuing hobbies that encourage creativity and discipline. From martial arts and speedcubing to photography and gaming, these experiences have helped shape my leadership, perseverance, and curiosity - qualities I bring into every project and opportunity.
+              Always exploring, learning, and building. Open to connecting
+              and collaborating on meaningful ideas.
             </p>
 
+            <div class="contact-links">
+              <a
+                href="https://www.linkedin.com/in/shravandevraj/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+
+              <a
+                href="https://github.com/SpectralProgrammer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
         </div>
-
-        <a href="#experience" class="scroll-indicator about-scroll">
-
-            <p>Scroll Down</p>
-
-            <div class="arrow"></div>
-
-        </a>
-
-    </section>
-
-     <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-
-        <h1 class="section-title">My Experience</h1>
-
-        <div class="experience-container">
-
-            <!-- EXPERIENCE 1 -->
-
-            <div class="experience-card">
-
-                <div class="experience-top">
-
-                    <div class="experience-heading">
-
-                        <h3>Technical Lead</h3>
-
-                        <span class="company-name">
-                            Google Developer Student Clubs
-                        </span>
-
-                    </div>
-
-                    <p class="experience-date">
-                        Aug 2025 - Present
-                        <br>
-                        Sep 2024 - May 2025
-                    </p>
-
-                </div>
-
-                <ul class="experience-description">
-
-                    <li>
-                        Designed and facilitated 2-3 technical workshops each semester
-                        for groups of approximately 15-30 students.
-                    </li>
-
-                    <li>
-                        Created interactive slide decks, coding exercises, and hands-on
-                        technical activities tailored to workshop topics.
-                    </li>
-
-                    <li>
-                        Collaborated with leadership teams to organize GDG events while
-                        mentoring newer members in debugging and development practices.
-                    </li>
-
-                    <li>
-                        Guided students through real-world software engineering concepts,
-                        solution optimization, and technical problem solving.
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <!-- EXPERIENCE 2 -->
-
-            <div class="experience-card">
-
-                <div class="experience-top">
-
-                    <div class="experience-heading">
-
-                        <h3>Online Coding Instructor</h3>
-
-                        <span class="company-name">
-                            iD Tech Camps
-                        </span>
-
-                    </div>
-
-                    <p class="experience-date">
-                        Jun 2025 - Aug 2025
-                    </p>
-
-                </div>
-
-                <ul class="experience-description">
-
-                    <li>
-                        Taught private and group coding sessions focused on Python and
-                        Java for students ages 10-17 in a virtual classroom environment.
-                    </li>
-
-                    <li>
-                        Adapted lesson plans and project based activities to match
-                        individual student learning styles and experience levels.
-                    </li>
-
-                    <li>
-                        Fostered an engaging and inclusive online learning environment
-                        through mentorship, collaboration, and interactive instruction.
-                    </li>
-
-                    <li>
-                        Provided personalized technical feedback while communicating
-                        student progress with parents and guardians.
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <!-- EXPERIENCE 3 -->
-
-            <div class="experience-card">
-
-                <div class="experience-top">
-
-                    <div class="experience-heading">
-
-                        <h3>Coding Tutor</h3>
-
-                        <span class="company-name">
-                            Cosmo Coding
-                        </span>
-
-                    </div>
-
-                    <p class="experience-date">
-                        Nov 2022 - Aug 2024
-                    </p>
-
-                </div>
-
-                <ul class="experience-description">
-
-                    <li>
-                        Taught Python programming to elementary through high school
-                        students as part of a non-profit coding initiative.
-                    </li>
-
-                    <li>
-                        Developed interactive presentations and coding activities to
-                        create engaging and accessible learning experiences.
-                    </li>
-
-                    <li>
-                        Helped students strengthen computational thinking and problem
-                        solving skills through guided coding exercises.
-                    </li>
-
-                    <li>
-                        Expanded personal technical expertise and communication skills
-                        through teaching and mentorship.
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <!-- EXPERIENCE 4 -->
-
-            <div class="experience-card">
-
-                <div class="experience-top">
-
-                    <div class="experience-heading">
-
-                        <h3>Martial Arts Instructor & Judge</h3>
-
-                        <span class="company-name">
-                            Respect Martial Arts
-                        </span>
-
-                    </div>
-
-                    <p class="experience-date">
-                        Dec 2021 - Aug 2024
-                    </p>
-
-                </div>
-
-                <ul class="experience-description">
-
-                    <li>
-                        Progressed from Assistant Instructor to Instructor while helping
-                        lead martial arts classes for students ranging from youth to adults.
-                    </li>
-
-                    <li>
-                        Led classes of approximately 10-15 students with a focus on
-                        discipline, confidence, leadership, and skill development.
-                    </li>
-
-                    <li>
-                        Served as a judge during black belt testing evaluations as part
-                        of the official testing panel.
-                    </li>
-
-                    <li>
-                        Applied nearly a decade of martial arts experience toward
-                        mentorship, instruction, and community leadership.
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-        <a href="#projects" class="scroll-indicator about-scroll">
-
-            <p>Scroll Down</p>
-
-            <div class="arrow"></div>
-
-        </a>
-
-    </section>
-
-   <!-- Projects -->
-    <section id="projects" class="section">
-
-        <h1 class="section-title">My Projects</h1>
-
-        <div class="projects-container">
-
-            <!-- Project 1 -->
-            <div class="project-card">
-
-                <h3>LensCook</h3>
-
-                <div class="tech-stack">
-                    <span>Python</span>
-                    <span>Streamlit</span>
-                    <span>Firebase</span>
-                    <span>Google Vision API</span>
-                    <span>Spoonacular API</span>
-                    <span>REST API</span>
-                </div>
-
-                <div class="project-award">
-                    🏆 1st Place — Health & Wellness — Hackathon by the Sea 2024
-                </div>
-
-                <ul class="project-description">
-
-                    <li>
-                        Built during a 36 hour hackathon with 200+ participants.
-                    </li>
-
-                    <li>
-                        Used computer vision to analyze photographed ingredients in real time.
-                    </li>
-
-                    <li>
-                        Integrated external APIs to recommend healthy recipes dynamically.
-                    </li>
-
-                    <li>
-                        Developed collaboratively in a team of four using rapid prototyping workflows.
-                    </li>
-
-                </ul>
-
-                <a
-                    href="https://github.com/SpectralProgrammer/LensCook"
-                    target="_blank"
-                >
-                    View on GitHub →
-                </a>
-
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card">
-
-                <h3>Sign Language For All (SLFA)</h3>
-
-                <div class="tech-stack">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>Machine Learning</span>
-                    <span>Image Recognition</span>
-                    <span>Teachable Machine</span>
-                </div>
-
-                <div class="project-award">
-                    🥈 2nd Place — Code-A-Thon 2023
-                </div>
-
-                <ul class="project-description">
-
-                    <li>
-                        Developed during a 48 hour international hackathon competition.
-                    </li>
-
-                    <li>
-                        Built an interactive ASL learning platform using gesture recognition.
-                    </li>
-
-                    <li>
-                        Implemented machine learning powered alphabet and phrase detection.
-                    </li>
-
-                    <li>
-                        Focused on accessibility, interactive learning, and real-time feedback.
-                    </li>
-
-                </ul>
-
-                <a
-                    href="https://github.com/SpectralProgrammer/SignLanguageForAll-SLFA"
-                    target="_blank"
-                >
-                    View on GitHub →
-                </a>
-
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card">
-
-                <h3>DiligentFlowAI</h3>
-
-                <div class="tech-stack">
-                    <span>Python</span>
-                    <span>FastAPI</span>
-                    <span>Next.js</span>
-                    <span>Auth0</span>
-                    <span>TypeScript</span>
-                    <span>Gemini API</span>
-                </div>
-
-                <ul class="project-description">
-
-                    <li>
-                        Developed a modular multi-agent AI workflow automation platform.
-                    </li>
-
-                    <li>
-                        Automated tasks including scheduling, organization, and email management.
-                    </li>
-
-                    <li>
-                        Implemented secure delegated authentication using Auth0 integration.
-                    </li>
-
-                    <li>
-                        Designed scalable backend orchestration using FastAPI and hosted AI models.
-                    </li>
-
-                </ul>
-
-                <a href="https://github.com/SpectralProgrammer/DiligentFlowAI" target="_blank">
-                    View on GitHub →
-                </a>
-
-            </div>
-
-            <!-- Project 4 -->
-            <div class="project-card">
-
-                <h3>WD40 Rust-Off Racing</h3>
-
-                <div class="tech-stack">
-                    <span>Rust</span>
-                    <span>Raylib</span>
-                    <span>2D Racing Physics</span>
-                    <span>Game Development</span>
-                    <span>UI Design</span>
-                    <span>Animation</span>
-                </div>
-
-                <ul class="project-description">
-
-                    <li>
-                        Built a retro-inspired top-down racing game in Rust using Raylib.
-                    </li>
-
-                    <li>
-                        Developed custom driving physics with distinct vehicle handling behaviors.
-                    </li>
-
-                    <li>
-                        Implemented modular game states for menus, gameplay, and settings systems.
-                    </li>
-
-                    <li>
-                        Added lap timing, dynamic tracks, sprite animations, and audio integration.
-                    </li>
-
-                </ul>
-
-                <a
-                    href="https://github.com/SpectralProgrammer/WD40_Rust_Off-Rust-Racing-Game-"
-                    target="_blank"
-                >
-                    View on GitHub →
-                </a>
-
-            </div>
-
-            <!-- Project 5 -->
-            <div class="project-card">
-
-                <h3>CrimeSnap</h3>
-
-                <div class="tech-stack">
-                    <span>Python</span>
-                    <span>OpenCV</span>
-                    <span>Firebase</span>
-                    <span>Realtime Database</span>
-                    <span>Facial Recognition</span>
-                    <span>Computer Vision</span>
-                </div>
-
-                <ul class="project-description">
-
-                    <li>
-                        Developed a real-time facial recognition system using live webcam input.
-                    </li>
-
-                    <li>
-                        Compared detected faces against uploaded reference image datasets.
-                    </li>
-
-                    <li>
-                        Integrated Firebase for automated cloud logging of recognition events.
-                    </li>
-
-                    <li>
-                        Designed with a modular architecture focused on scalable real-time processing.
-                    </li>
-
-                </ul>
-
-                <a
-                    href="https://github.com/SpectralProgrammer/CrimeSnap"
-                    target="_blank"
-                >
-                    View on GitHub →
-                </a>
-
-            </div>
-
-            <!-- Project 6 -->
-            <div class="project-card">
-
-                <h3>Portfolio Website</h3>
-
-                <div class="tech-stack">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>Responsive Design</span>
-                    <span>UI/UX</span>
-                    <span>Frontend Development</span>
-                </div>
-
-                <ul class="project-description">
-
-                    <li>
-                        Designed and developed a fully responsive personal portfolio website.
-                    </li>
-
-                    <li>
-                        Implemented smooth scrolling, typing animations, and dark/light theme switching.
-                    </li>
-
-                    <li>
-                        Created interactive project and experience showcases with modern UI styling.
-                    </li>
-
-                    <li>
-                        Focused on responsive layouts, usability, and polished frontend interactions.
-                    </li>
-
-                </ul>
-
-                <a
-                    href="https://github.com/SpectralProgrammer/personal-portfolio-website"
-                    target="_blank"
-                >
-                    View on GitHub →
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <span>© <span id="current-year"></span> ShravanDevraj</span>
+        <span>Gamer · Developer · Mentor</span>
+      </div>
+    </footer>
 
     <script src="script.js"></script>
-
-</body>
+  </body>
 </html>

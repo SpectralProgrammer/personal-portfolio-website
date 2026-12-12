@@ -1,191 +1,286 @@
+/* =========================
+   BACKGROUND DOT MATRIX
+========================= */
 
-const text = "Shravan Devraj";
-const typingElement = document.getElementById("typing-name");
+const canvas = document.getElementById("background");
+const ctx = canvas.getContext("2d");
 
-typingElement.style.fontSize = "6.4rem";
+let width;
+let height;
 
-let index = 0;
-let typingInProgress = false;
+let dots = [];
 
-/* Typing animation */
-function typeEffect() {
-    if (index < text.length) {
-        typingElement.textContent += text.charAt(index);
-        index++;
-        setTimeout(typeEffect, 120);
-    } else {
-        typingInProgress = false;
-    }
-}
+const spacing = 32;
+const interactionRadius = 130;
 
-/* Restart typing */
-function startTypingAnimation() {
-    // Prevent overlapping animations
-    if (typingInProgress) return;
-
-    typingInProgress = true;
-    index = 0;
-    typingElement.textContent = "";
-
-    typeEffect();
-}
-
-/* Initial page load */
-window.onload = () => {
-    setTimeout(startTypingAnimation, 500);
-    setTimeout(startRoleSequence, 700);
+const mouse = {
+  x: -1000,
+  y: -1000,
 };
 
-/* =========================
-   ROLE SEQUENCE ANIMATION
-========================= */
+function resizeCanvas() {
+  width = window.innerWidth;
+  height = window.innerHeight;
 
-const roleElement = document.getElementById("role-sequence");
+  canvas.width = width;
+  canvas.height = height;
 
-const roleStages = [
-    "gamer",
-    "gamer | developer",
-    "gamer | developer | mentor"
-];
-
-let roleTimeouts = [];
-
-/* Start sequence */
-function startRoleSequence() {
-
-    // clear existing timeouts
-    roleTimeouts.forEach(timeout => clearTimeout(timeout));
-
-    roleElement.textContent = "";
-
-    roleStages.forEach((text, index) => {
-
-        const timeout = setTimeout(() => {
-            roleElement.textContent = text;
-        }, index * 800);
-
-        roleTimeouts.push(timeout);
-
-    });
+  createDots();
 }
 
-/* Smooth scrolling */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function(e) {
-        e.preventDefault();
+function createDots() {
+  dots = [];
 
-        const target = this.getAttribute("href");
+  const columns = Math.ceil(width / spacing);
+  const rows = Math.ceil(height / spacing);
 
-        document.querySelector(target).scrollIntoView({
-            behavior: "smooth"
-        });
+  for (let x = 0; x <= columns; x++) {
+    for (let y = 0; y <= rows; y++) {
+      dots.push({
+        x: x * spacing,
+        y: y * spacing,
+      });
+    }
+  }
+}
 
-        // Restart typing when Home is clicked
-        if (target === "#home") {
-            setTimeout(startTypingAnimation, 500);
-            setTimeout(startRoleSequence, 700);
-        }
-    });
+function drawBackground() {
+  ctx.clearRect(0, 0, width, height);
+
+  for (const dot of dots) {
+    const dx = dot.x - mouse.x;
+    const dy = dot.y - mouse.y;
+
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    const influence = Math.max(0, 1 - distance / interactionRadius);
+
+    const radius = 1.1 + influence * 1.8;
+
+    const opacity = 0.16 + influence * 0.28;
+
+    ctx.beginPath();
+
+    ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
+
+    ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+
+    ctx.fill();
+  }
+
+  requestAnimationFrame(drawBackground);
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+window.addEventListener("mousemove", (event) => {
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
+});
+
+window.addEventListener("mouseleave", () => {
+  mouse.x = -1000;
+  mouse.y = -1000;
+});
+
+resizeCanvas();
+drawBackground();
+
+/* =========================
+   CLICK RIPPLE
+========================= */
+
+const rippleContainer = document.getElementById("ripple-container");
+
+document.addEventListener("click", (event) => {
+  const ripple = document.createElement("div");
+
+  ripple.className = "ripple";
+
+  ripple.style.left = `${event.clientX}px`;
+
+  ripple.style.top = `${event.clientY}px`;
+
+  rippleContainer.appendChild(ripple);
+
+  ripple.addEventListener("animationend", () => {
+    ripple.remove();
+  });
 });
 
 /* =========================
-   DARK/LIGHT MODE TOGGLE
+   GALLERY
 ========================= */
 
-const toggleButton = document.getElementById("theme-toggle");
-const toggleIcon = document.getElementById("toggle-icon");
-
-toggleButton.addEventListener("click", () => {
-
-    document.body.classList.toggle("light-mode");
-
-    // Change icon
-    if (document.body.classList.contains("light-mode")) {
-        toggleIcon.textContent = "☀️";
-    } else {
-        toggleIcon.textContent = "🌙";
-    }
-
-});
-
-let pic_caption = "Capturing quiet moments and interesting perspectives."
-
 const galleryImages = [
-
-    {
-        src: "Assets/AboutMe_1.png",
-        caption: pic_caption
-    },
-
-    {
-        src: "Assets/AboutMe_2.png",
-        caption: pic_caption
-    },
-
-    {
-        src: "Assets/AboutMe_3.png",
-        caption: pic_caption
-    },
-
-    {
-        src: "Assets/AboutMe_4.png",
-        caption: pic_caption
-    },
-
-    {
-        src: "Assets/AboutMe_5.png",
-        caption: pic_caption
-    },
-
-    {
-        src: "Assets/AboutMe_6.png",
-        caption: pic_caption
-    }
+  {
+    src: "Assets/AboutMe_1.png",
+    caption: "Capturing quiet moments and interesting perspectives.",
+  },
+  {
+    src: "Assets/AboutMe_2.png",
+    caption: "Capturing quiet moments and interesting perspectives.",
+  },
+  {
+    src: "Assets/AboutMe_3.png",
+    caption: "Capturing quiet moments and interesting perspectives.",
+  },
+  {
+    src: "Assets/AboutMe_4.png",
+    caption: "Capturing quiet moments and interesting perspectives.",
+  },
+  {
+    src: "Assets/AboutMe_5.png",
+    caption: "Capturing quiet moments and interesting perspectives.",
+  },
 ];
 
 let currentImage = 0;
 
-const image = document.getElementById("gallery-image");
+const galleryImage = document.getElementById("gallery-image");
 
-const caption = document.getElementById("gallery-caption");
+const galleryCount = document.getElementById("gallery-count");
 
-function updateGallery() {
+const galleryCaption = document.getElementById("gallery-caption");
 
-    image.classList.add("fade");
+const previousButton = document.getElementById("gallery-prev");
 
-    setTimeout(() => {
+const nextButton = document.getElementById("gallery-next");
 
-        image.src = galleryImages[currentImage].src;
+function updateGallery(direction = 1) {
+  galleryImage.style.opacity = "0";
 
-        caption.textContent =
-            galleryImages[currentImage].caption;
+  setTimeout(() => {
+    const image = galleryImages[currentImage];
 
-        image.classList.remove("fade");
+    galleryImage.src = image.src;
 
-    }, 200);
+    galleryImage.alt = `Personal photo ${currentImage + 1}`;
 
+    galleryCount.textContent = `${String(currentImage + 1).padStart(2, "0")} / ${String(galleryImages.length).padStart(2, "0")}`;
+
+    galleryCaption.textContent = image.caption;
+
+    galleryImage.style.opacity = "1";
+  }, 180);
 }
 
-document.querySelector(".next")
-.addEventListener("click", () => {
+previousButton.addEventListener("click", () => {
+  currentImage--;
 
-    currentImage++;
+  if (currentImage < 0) {
+    currentImage = galleryImages.length - 1;
+  }
 
-    if(currentImage >= galleryImages.length)
-        currentImage = 0;
-
-    updateGallery();
-
+  updateGallery(-1);
 });
 
-document.querySelector(".prev")
-.addEventListener("click", () => {
+nextButton.addEventListener("click", () => {
+  currentImage++;
 
+  if (currentImage >= galleryImages.length) {
+    currentImage = 0;
+  }
+
+  updateGallery(1);
+});
+
+/* =========================
+   KEYBOARD GALLERY CONTROL
+========================= */
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") {
     currentImage--;
 
-    if(currentImage < 0)
-        currentImage = galleryImages.length - 1;
+    if (currentImage < 0) {
+      currentImage = galleryImages.length - 1;
+    }
 
-    updateGallery();
+    updateGallery(-1);
+  }
 
+  if (event.key === "ArrowRight") {
+    currentImage++;
+
+    if (currentImage >= galleryImages.length) {
+      currentImage = 0;
+    }
+
+    updateGallery(1);
+  }
 });
+
+/* =========================
+   NAVIGATION ACTIVE STATE
+========================= */
+
+const sections = document.querySelectorAll("section[id]");
+
+const navLinks = document.querySelectorAll(".nav-link");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === `#${entry.target.id}`) {
+          link.classList.add("active");
+        }
+      });
+    });
+  },
+  {
+    threshold: 0.35,
+  },
+);
+
+sections.forEach((section) => {
+  observer.observe(section);
+});
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const revealElements = document.querySelectorAll(
+  ".project, .experience, .about-content, .gallery",
+);
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      entry.target.style.opacity = "1";
+
+      entry.target.style.transform = "translateY(0)";
+
+      revealObserver.unobserve(entry.target);
+    });
+  },
+  {
+    threshold: 0.1,
+  },
+);
+
+revealElements.forEach((element) => {
+  element.style.opacity = "0";
+
+  element.style.transform = "translateY(20px)";
+
+  element.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+
+  revealObserver.observe(element);
+});
+
+// Automatically update footer copyright year
+document.getElementById("current-year").textContent =
+  new Date().getFullYear();
